@@ -2,189 +2,184 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/note_sort_order.dart';
 
-/// Textos bilingües (Inglés / Español) de la interfaz.
-///
-/// Semana 7 + Semana 8 (Tema 2, B.6):
-/// Permite demostrar en vivo cómo el cambio de idioma (Sistema / Español /
-/// English) actualiza la app al instante y persiste tras cerrar la app gracias
-/// a `SharedPreferencesWithCache`.
+/// Etiquetas de la interfaz en español por defecto (con opción de cambiar a
+/// inglés desde Ajustes para demostrar la persistencia de idioma en Semana 8).
 class AppStrings {
-  const AppStrings._(this.isEnglish);
+  const AppStrings._(this.isSpanish);
 
-  final bool isEnglish;
+  final bool isSpanish;
 
   static AppStrings of(BuildContext context) {
     final locale = Localizations.localeOf(context);
-    return AppStrings._(locale.languageCode == 'en');
+    return AppStrings._(locale.languageCode != 'en');
   }
 
   String get appName => 'Reporta Loja';
 
   // --- Pantalla de bienvenida ---
   String get welcomeTitle =>
-      isEnglish ? 'Welcome to Reporta Loja' : 'Bienvenido a Reporta Loja';
-  String get welcomeSubtitle => isEnglish
-      ? 'Your field notes are stored locally with SQLite, and your theme & language survive app restarts via SharedPreferences.'
-      : 'Tus notas de campo se guardan localmente con SQLite, y tu tema e idioma sobreviven al cierre con SharedPreferences.';
-  String get welcomeSqlBullet => isEnglish
-      ? 'SQLite (sqflite): structured notes with CRUD, whereArgs & migrations'
-      : 'SQLite (sqflite): notas estructuradas con CRUD, whereArgs y migraciones';
-  String get welcomePrefsBullet => isEnglish
-      ? 'Preferences: theme, language & sort order without startup flicker'
-      : 'Preferencias: tema, idioma y orden de lista sin parpadeo al arrancar';
-  String get welcomeSecureBullet => isEnglish
-      ? 'Secure storage: encrypted session token wiped on sign out'
-      : 'Almacenamiento seguro: token cifrado que se borra al cerrar sesión';
-  String get getStarted => isEnglish ? 'Get started' : 'Empezar';
+      isSpanish ? 'Bienvenido a Reporta Loja' : 'Welcome to Reporta Loja';
+  String get welcomeSubtitle => isSpanish
+      ? 'Tus notas de campo se guardan localmente con SQLite, y tu tema e idioma sobreviven al cierre con SharedPreferences.'
+      : 'Your field notes are stored locally with SQLite, and your theme & language survive app restarts via SharedPreferences.';
+  String get welcomeSqlBullet => isSpanish
+      ? 'SQLite (sqflite): notas estructuradas con CRUD, whereArgs y migraciones'
+      : 'SQLite (sqflite): structured notes with CRUD, whereArgs & migrations';
+  String get welcomePrefsBullet => isSpanish
+      ? 'Preferencias: tema, idioma y orden de lista sin parpadeo al arrancar'
+      : 'Preferences: theme, language & sort order without startup flicker';
+  String get welcomeSecureBullet => isSpanish
+      ? 'Almacenamiento seguro: token cifrado que se borra al cerrar sesión'
+      : 'Secure storage: encrypted session token wiped on sign out';
+  String get getStarted => isSpanish ? 'Empezar' : 'Get started';
 
   // --- Lista de notas ---
-  String get myNotes => isEnglish ? 'My notes' : 'Mis notas';
-  String get newNote => isEnglish ? 'New note' : 'Nueva nota';
-  String get searchHint => isEnglish
-      ? "Search title or content (try D'Angelo)..."
-      : "Buscar título o contenido (prueba D'Angelo)...";
-  String get sortBy => isEnglish ? 'Sort by' : 'Ordenar por';
-  String get settings => isEnglish ? 'Settings' : 'Ajustes';
+  String get myNotes => isSpanish ? 'Mis notas' : 'My notes';
+  String get newNote => isSpanish ? 'Nueva nota' : 'New note';
+  String get searchHint => isSpanish
+      ? "Buscar título o contenido (prueba D'Angelo)..."
+      : "Search title or content (try D'Angelo)...";
+  String get sortBy => isSpanish ? 'Ordenar por' : 'Sort by';
+  String get settings => isSpanish ? 'Ajustes' : 'Settings';
   String get emptyNotesTitle =>
-      isEnglish ? 'You have no notes yet' : 'Aún no tienes notas';
-  String get emptyNotesSubtitle => isEnglish
-      ? 'Tap + to create a note or load Loja sample notes from Settings.'
-      : 'Toca + para crear una nota o carga notas de ejemplo desde Ajustes.';
-  String get noSearchResults => isEnglish
-      ? 'No notes match your search'
-      : 'Ninguna nota coincide con tu búsqueda';
-  String failedToReadNotes(Object error) => isEnglish
-      ? 'Could not read notes: $error'
-      : 'No se pudieron leer las notas: $error';
-  String get noteDeleted => isEnglish ? 'Note deleted' : 'Nota borrada';
-  String get undo => isEnglish ? 'Undo' : 'Deshacer';
-  String get markSynced => isEnglish ? 'Mark synced' : 'Sincronizar';
+      isSpanish ? 'Aún no tienes notas' : 'You have no notes yet';
+  String get emptyNotesSubtitle => isSpanish
+      ? 'Toca + para crear una nota o carga notas de ejemplo desde Ajustes.'
+      : 'Tap + to create a note or load Loja sample notes from Settings.';
+  String get noSearchResults => isSpanish
+      ? 'Ninguna nota coincide con tu búsqueda'
+      : 'No notes match your search';
+  String failedToReadNotes(Object error) => isSpanish
+      ? 'No se pudieron leer las notas: $error'
+      : 'Could not read notes: $error';
+  String get noteDeleted => isSpanish ? 'Nota borrada' : 'Note deleted';
+  String get undo => isSpanish ? 'Deshacer' : 'Undo';
+  String get markSynced => isSpanish ? 'Sincronizar' : 'Mark synced';
   String get allNotesSynced =>
-      isEnglish ? 'All notes synced' : 'Todas las notas sincronizadas';
+      isSpanish ? 'Todas las notas sincronizadas' : 'All notes synced';
 
   String pendingNotesCount(int count) {
-    if (isEnglish) {
-      return count == 1 ? '1 note pending sync' : '$count notes pending sync';
+    if (isSpanish) {
+      return count == 1
+          ? '1 nota pendiente de envío'
+          : '$count notas pendientes de envío';
     }
-    return count == 1
-        ? '1 nota pendiente de envío'
-        : '$count notas pendientes de envío';
+    return count == 1 ? '1 note pending sync' : '$count notes pending sync';
   }
 
   String markedSyncedCount(int count) {
-    if (isEnglish) {
+    if (isSpanish) {
       return count == 1
-          ? '1 note marked as synced'
-          : '$count notes marked as synced';
+          ? '1 nota marcada como sincronizada'
+          : '$count notas marcadas como sincronizadas';
     }
     return count == 1
-        ? '1 nota marcada como sincronizada'
-        : '$count notas marcadas como sincronizadas';
+        ? '1 note marked as synced'
+        : '$count notes marked as synced';
   }
 
   String get loadMoreNotes =>
-      isEnglish ? 'Load more notes' : 'Cargar más notas';
+      isSpanish ? 'Cargar más notas' : 'Load more notes';
   String showingOf(int shown, int total) =>
-      isEnglish ? 'Showing $shown of $total' : 'Mostrando $shown de $total';
-  String get pendingLabel => isEnglish ? 'Pending' : 'Pendiente';
-  String get syncedLabel => isEnglish ? 'Synced' : 'Sincronizada';
-  String get noNeighborhood => isEnglish ? 'No neighborhood' : 'Sin barrio';
+      isSpanish ? 'Mostrando $shown de $total' : 'Showing $shown of $total';
+  String get pendingLabel => isSpanish ? 'Pendiente' : 'Pending';
+  String get syncedLabel => isSpanish ? 'Sincronizada' : 'Synced';
+  String get noNeighborhood => isSpanish ? 'Sin barrio' : 'No neighborhood';
 
   String sortOrderLabel(NoteSortOrder order) => switch (order) {
-        NoteSortOrder.recent => isEnglish ? 'Most recent' : 'Más recientes',
-        NoteSortOrder.oldest => isEnglish ? 'Oldest first' : 'Más antiguas',
-        NoteSortOrder.title => isEnglish ? 'Title (A–Z)' : 'Título (A–Z)',
+        NoteSortOrder.recent => isSpanish ? 'Más recientes' : 'Most recent',
+        NoteSortOrder.oldest => isSpanish ? 'Más antiguas' : 'Oldest first',
+        NoteSortOrder.title => isSpanish ? 'Título (A–Z)' : 'Title (A–Z)',
       };
 
   // --- Editor de notas ---
-  String get createNoteTitle => isEnglish ? 'New note' : 'Nueva nota';
-  String get editNoteTitle => isEnglish ? 'Edit note' : 'Editar nota';
-  String get titleLabel => isEnglish ? 'Title' : 'Título';
-  String get titleHint => isEnglish
-      ? "e.g., Meeting with D'Angelo"
-      : "Ej.: Reunión con D'Angelo";
+  String get createNoteTitle => isSpanish ? 'Nueva nota' : 'New note';
+  String get editNoteTitle => isSpanish ? 'Editar nota' : 'Edit note';
+  String get titleLabel => isSpanish ? 'Título' : 'Title';
+  String get titleHint => isSpanish
+      ? "Ej.: Reunión con D'Angelo"
+      : "e.g., Meeting with D'Angelo";
   String get titleRequired =>
-      isEnglish ? 'Title is required' : 'El título es obligatorio';
-  String get contentLabel => isEnglish ? 'Content' : 'Contenido';
-  String get contentHint => isEnglish
-      ? 'Details of the field note...'
-      : 'Detalles de la nota de campo...';
+      isSpanish ? 'El título es obligatorio' : 'Title is required';
+  String get contentLabel => isSpanish ? 'Contenido' : 'Content';
+  String get contentHint => isSpanish
+      ? 'Detalles de la nota de campo...'
+      : 'Details of the field note...';
   String get neighborhoodLabel =>
-      isEnglish ? 'Neighborhood (v2 migration)' : 'Barrio (migración v2)';
-  String get save => isEnglish ? 'Save' : 'Guardar';
-  String get saving => isEnglish ? 'Saving...' : 'Guardando...';
+      isSpanish ? 'Barrio (migración v2)' : 'Neighborhood (v2 migration)';
+  String get save => isSpanish ? 'Guardar' : 'Save';
+  String get saving => isSpanish ? 'Guardando...' : 'Saving...';
   String failedToSave(Object error) =>
-      isEnglish ? 'Could not save: $error' : 'No se pudo guardar: $error';
+      isSpanish ? 'No se pudo guardar: $error' : 'Could not save: $error';
   String get noteNoLongerExists =>
-      isEnglish ? 'The note no longer exists' : 'La nota ya no existe';
-  String get editSyncNotice => isEnglish
-      ? 'Saving changes marks the note as pending sync (is_synced = 0).'
-      : 'Al guardar cambios la nota se marca como pendiente de envío (is_synced = 0).';
+      isSpanish ? 'La nota ya no existe' : 'The note no longer exists';
+  String get editSyncNotice => isSpanish
+      ? 'Al guardar cambios la nota se marca como pendiente de envío (is_synced = 0).'
+      : 'Saving changes marks the note as pending sync (is_synced = 0).';
 
   // --- Ajustes ---
-  String get appearanceSection => isEnglish
-      ? 'Appearance (SharedPreferencesWithCache)'
-      : 'Apariencia (SharedPreferencesWithCache)';
-  String get themeLabel => isEnglish ? 'Theme' : 'Tema';
-  String get themeSystem => isEnglish ? 'System' : 'Sistema';
-  String get themeLight => isEnglish ? 'Light' : 'Claro';
-  String get themeDark => isEnglish ? 'Dark' : 'Oscuro';
-  String get languageLabel => isEnglish ? 'Language' : 'Idioma';
-  String get languageSystem =>
-      isEnglish ? 'Phone language' : 'Idioma del teléfono';
+  String get appearanceSection => isSpanish
+      ? 'Apariencia (Preferencias)'
+      : 'Appearance (Preferences)';
+  String get themeLabel => isSpanish ? 'Tema' : 'Theme';
+  String get themeSystem => isSpanish ? 'Sistema' : 'System';
+  String get themeLight => isSpanish ? 'Claro' : 'Light';
+  String get themeDark => isSpanish ? 'Oscuro' : 'Dark';
+  String get languageLabel => isSpanish ? 'Idioma' : 'Language';
+  String get languageSystem => isSpanish ? 'Por defecto' : 'Default';
   String get languageEs => 'Español';
-  String get languageEn => 'English';
-  String get labToolsSection => isEnglish
-      ? 'Class lab tools (SQLite & Prefs)'
-      : 'Laboratorio de clase (SQLite y Prefs)';
-  String get loadSampleNotes => isEnglish
-      ? 'Load sample Loja notes (Batch)'
-      : 'Cargar notas de ejemplo (Batch)';
-  String get loadSampleNotesSubtitle => isEnglish
-      ? 'Inserts 6 notes in a single batch, including "Reunión con D\'Angelo"'
-      : 'Inserta 6 notas en un solo lote, incluida "Reunión con D\'Angelo"';
-  String get sampleNotesLoaded => isEnglish
-      ? '6 sample notes inserted using Batch'
-      : '6 notas de ejemplo insertadas con Batch';
-  String get resetWelcome => isEnglish
-      ? 'Reset welcome screen flag'
-      : 'Volver a mostrar la pantalla de bienvenida';
-  String get resetWelcomeSubtitle => isEnglish
-      ? 'Removes onboarding_seen to test first-launch behavior'
-      : 'Borra onboarding_seen para probar el arranque limpio';
-  String get welcomeResetMessage => isEnglish
-      ? 'Welcome flag cleared: restart the app to see it again'
-      : 'Preferencia reiniciada: cierra y abre la app para ver la bienvenida';
-  String get securitySection => isEnglish
-      ? 'Session & Security (FlutterSecureStorage)'
-      : 'Sesión y seguridad (FlutterSecureStorage)';
-  String get activeSession => isEnglish
-      ? 'Active session (token stored encrypted)'
-      : 'Sesión activa (token guardado cifrado)';
-  String get noActiveSession => isEnglish
-      ? 'No active session token'
-      : 'Sin token de sesión guardado';
-  String get securityNotice => isEnglish
-      ? 'Passwords and roles are NEVER saved in preferences or SQLite. Only the session token goes in Secure Storage.'
-      : 'Contraseñas y roles NUNCA se guardan en preferencias ni SQLite. Solo el token de sesión va en almacenamiento seguro.';
-  String get simulateSignIn => isEnglish
-      ? 'Simulate sign in (save token)'
-      : 'Simular inicio de sesión (guardar token)';
-  String get signOutWipe => isEnglish
-      ? 'Sign out (wipe token + local DB)'
-      : 'Cerrar sesión (borrar token + BD local)';
-  String get confirmSignOutTitle => isEnglish
-      ? 'Sign out and clear local data?'
-      : '¿Cerrar sesión y borrar datos locales?';
-  String get confirmSignOutMessage => isEnglish
-      ? 'Following the LOPDP data-erasure principle, this deletes the encrypted token, the SQLite database (via deleteDatabase), and user preferences. Device theme & language are preserved.'
-      : 'Siguiendo el principio de supresión (LOPDP), esto borra el token cifrado, la base SQLite (con deleteDatabase) y las preferencias del usuario. El tema e idioma del teléfono se conservan.';
-  String get cancel => isEnglish ? 'Cancel' : 'Cancelar';
-  String get confirmSignOut => isEnglish ? 'Sign out' : 'Cerrar sesión';
-  String get signedInMessage => isEnglish
-      ? 'Demo token saved in FlutterSecureStorage'
-      : 'Token de demostración guardado en FlutterSecureStorage';
-  String get signedOutMessage => isEnglish
-      ? 'Session closed: token and local notes wiped'
-      : 'Sesión cerrada: token y notas locales borrados';
+  String get languageEn => isSpanish ? 'Inglés' : 'English';
+  String get labToolsSection => isSpanish
+      ? 'Laboratorio de clase (SQLite y preferencias)'
+      : 'Class lab tools (SQLite & preferences)';
+  String get loadSampleNotes => isSpanish
+      ? 'Cargar notas de ejemplo (lote)'
+      : 'Load sample Loja notes (batch)';
+  String get loadSampleNotesSubtitle => isSpanish
+      ? 'Inserta 6 notas en un solo lote, incluida "Reunión con D\'Angelo"'
+      : 'Inserts 6 notes in a single batch, including "Reunión con D\'Angelo"';
+  String get sampleNotesLoaded => isSpanish
+      ? '6 notas de ejemplo insertadas en lote'
+      : '6 sample notes inserted using batch';
+  String get resetWelcome => isSpanish
+      ? 'Volver a mostrar la pantalla de bienvenida'
+      : 'Reset welcome screen flag';
+  String get resetWelcomeSubtitle => isSpanish
+      ? 'Borra la preferencia de bienvenida para probar el primer arranque'
+      : 'Removes onboarding flag to test first-launch behavior';
+  String get welcomeResetMessage => isSpanish
+      ? 'Preferencia reiniciada: cierra y abre la app para ver la bienvenida'
+      : 'Welcome flag cleared: restart the app to see it again';
+  String get securitySection => isSpanish
+      ? 'Sesión y seguridad (Almacenamiento seguro)'
+      : 'Session & Security (Secure storage)';
+  String get activeSession => isSpanish
+      ? 'Sesión activa (token guardado cifrado)'
+      : 'Active session (token stored encrypted)';
+  String get noActiveSession => isSpanish
+      ? 'Sin token de sesión guardado'
+      : 'No active session token';
+  String get securityNotice => isSpanish
+      ? 'Contraseñas y roles NUNCA se guardan en preferencias ni SQLite. Solo el token de sesión va en almacenamiento seguro.'
+      : 'Passwords and roles are NEVER saved in preferences or SQLite. Only the session token goes in Secure Storage.';
+  String get simulateSignIn => isSpanish
+      ? 'Simular inicio de sesión (guardar token)'
+      : 'Simulate sign in (save token)';
+  String get signOutWipe => isSpanish
+      ? 'Cerrar sesión (borrar token + BD local)'
+      : 'Sign out (wipe token + local DB)';
+  String get confirmSignOutTitle => isSpanish
+      ? '¿Cerrar sesión y borrar datos locales?'
+      : 'Sign out and clear local data?';
+  String get confirmSignOutMessage => isSpanish
+      ? 'Siguiendo el principio de supresión (LOPDP), esto borra el token cifrado, la base SQLite (con deleteDatabase) y las preferencias del usuario. El tema e idioma del teléfono se conservan.'
+      : 'Following the LOPDP data-erasure principle, this deletes the encrypted token, the SQLite database (via deleteDatabase), and user preferences. Device theme & language are preserved.';
+  String get cancel => isSpanish ? 'Cancelar' : 'Cancel';
+  String get confirmSignOut => isSpanish ? 'Cerrar sesión' : 'Sign out';
+  String get signedInMessage => isSpanish
+      ? 'Token de demostración guardado en almacenamiento seguro'
+      : 'Demo token saved in secure storage';
+  String get signedOutMessage => isSpanish
+      ? 'Sesión cerrada: token y notas locales borrados'
+      : 'Session closed: token and local notes wiped';
 }

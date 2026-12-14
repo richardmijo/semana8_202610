@@ -22,7 +22,8 @@ void main() {
       "End-to-end flow: onboarding -> create D'Angelo note -> verify list",
       (WidgetTester tester) async {
     themePreference.value = ThemeMode.light;
-    localePreference.value = const Locale('en');
+    // Con `null` (valor por defecto), todos los labels deben mostrarse en español.
+    localePreference.value = null;
 
     final preferences = AppPreferences.forTesting(InMemoryKeyValueStore());
     final database = LocalDatabase.forTesting(path: inMemoryDatabasePath);
@@ -38,15 +39,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // 1. Primera apertura: aparece la pantalla de bienvenida
-    expect(find.text('Welcome to Reporta Loja'), findsOneWidget);
+    // 1. Primera apertura: aparece la pantalla de bienvenida en español
+    expect(find.text('Bienvenido a Reporta Loja'), findsOneWidget);
 
-    await tester.tap(find.text('Get started'));
+    await tester.tap(find.text('Empezar'));
     await tester.pumpAndSettle();
 
     // 2. Navega a la lista de notas (vacía inicialmente) y marca onboardingSeen
-    expect(find.text('My notes'), findsOneWidget);
-    expect(find.text('You have no notes yet'), findsOneWidget);
+    expect(find.text('Mis notas'), findsOneWidget);
+    expect(find.text('Aún no tienes notas'), findsOneWidget);
     expect(preferences.onboardingSeen, isTrue);
 
     // 3. Crea una nota con apóstrofo desde el editor
@@ -61,12 +62,12 @@ void main() {
       find.byType(TextFormField).last,
       'Validar búsqueda segura con whereArgs',
     );
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
 
     // 4. La nota aparece en la lista y se contabiliza como pendiente de envío
     expect(find.text("Reunión con D'Angelo"), findsOneWidget);
-    expect(find.text('1 note pending sync'), findsOneWidget);
+    expect(find.text('1 nota pendiente de envío'), findsOneWidget);
 
     await database.close();
   });

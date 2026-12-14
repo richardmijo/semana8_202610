@@ -1,5 +1,3 @@
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
 import 'data/app_preferences.dart';
@@ -62,18 +60,14 @@ class ReportaLojaApp extends StatelessWidget {
       listenable: Listenable.merge([themePreference, localePreference]),
       builder: (context, _) {
         return MaterialApp(
-          title: 'Reporta Loja · Week 8',
+          title: 'Reporta Loja · Semana 8',
           debugShowCheckedModeBanner: false,
           themeMode: themePreference.value,
-          locale: localePreference.value,
-          supportedLocales: const [
-            Locale('es'),
-            Locale('en'),
-          ],
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-          ],
+          // Si `localePreference.value` es `null` (por defecto), la interfaz
+          // arranca en español incluso en emuladores configurados en inglés.
+          locale: localePreference.value ?? const Locale('es'),
+          supportedLocales: const [Locale('es'), Locale('en')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: ThemeData(
             useMaterial3: true,
             colorScheme: ColorScheme.fromSeed(
