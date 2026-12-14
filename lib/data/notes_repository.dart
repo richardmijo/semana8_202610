@@ -6,13 +6,12 @@ import 'local_database.dart';
 
 /// Repositorio de notas: única fuente de verdad local para las pantallas.
 ///
-/// Semana 8 (Tema 1, B.10 y Sección 6.3):
 /// Ningún archivo en `lib/screens/` importa `sqflite`. Las pantallas solo
 /// interactúan con este repositorio y el modelo [Note], desacoplando la UI
 /// del motor de base de datos.
 class NotesRepository {
   NotesRepository({LocalDatabase? database})
-      : _database = database ?? LocalDatabase.instance;
+    : _database = database ?? LocalDatabase.instance;
 
   final LocalDatabase _database;
 
@@ -22,7 +21,6 @@ class NotesRepository {
   /// Consulta notas con búsqueda segura (`whereArgs`), orden configurable y
   /// paginación (`limit` / `offset`).
   ///
-  /// Regla innegociable (Tema 1, B.7):
   /// JAMÁS interpolar texto del usuario dentro de `where`. Los valores siempre
   /// se pasan aparte en `whereArgs` con marcadores `?`. Así se evita la
   /// inyección SQL (`x' OR '1'='1`) y errores de sintaxis con apóstrofos reales
@@ -106,10 +104,7 @@ class NotesRepository {
       throw ArgumentError('Cannot update a note without an id.');
     }
     final db = await _database.db;
-    final updated = note.copyWith(
-      updatedAt: DateTime.now(),
-      isSynced: false,
-    );
+    final updated = note.copyWith(updatedAt: DateTime.now(), isSynced: false);
     final affectedRows = await db.update(
       NotesTable.tableName,
       updated.toMap(),
@@ -121,7 +116,6 @@ class NotesRepository {
 
   /// Elimina físicamente una nota por su `id`.
   ///
-  /// Advertencia (Tema 1, B.6): nunca llamar a `db.delete(table)` sin `where`,
   /// porque borraría toda la tabla sin confirmación.
   Future<bool> delete(int id) async {
     final db = await _database.db;
@@ -152,7 +146,7 @@ class NotesRepository {
     final result = await db.rawQuery(
       hasQuery
           ? 'SELECT COUNT(*) FROM ${NotesTable.tableName} '
-              'WHERE ${NotesTable.colTitle} LIKE ? OR ${NotesTable.colContent} LIKE ?'
+                'WHERE ${NotesTable.colTitle} LIKE ? OR ${NotesTable.colContent} LIKE ?'
           : 'SELECT COUNT(*) FROM ${NotesTable.tableName}',
       hasQuery ? ['%$trimmed%', '%$trimmed%'] : null,
     );
@@ -161,7 +155,6 @@ class NotesRepository {
 
   /// Marca todas las notas pendientes como sincronizadas dentro de una transacción.
   ///
-  /// Dos lecciones clave (Tema 1, B.8 y Ejemplo 5):
   /// 1. Una sola sentencia SQL evita un bucle de N llamadas `update`.
   /// 2. Dentro de `db.transaction((txn) ...)`, SIEMPRE se usa `txn` y NUNCA `db`;
   ///    usar `db` adentro produce un bloqueo mutuo (deadlock).
@@ -178,7 +171,7 @@ class NotesRepository {
   }
 
   /// Inserta múltiples notas en un solo lote (`Batch`) para maximizar eficiencia
-  /// al cargar listas grandes o respuestas de una API (Tema 1, B.8 y Tema 3, B.7).
+  /// al cargar listas grandes o respuestas de una API.
   Future<void> insertBatch(List<Note> notes) async {
     if (notes.isEmpty) return;
     final db = await _database.db;

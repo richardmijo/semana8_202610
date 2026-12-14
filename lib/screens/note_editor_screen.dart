@@ -7,17 +7,12 @@ import '../models/note.dart';
 
 /// Pantalla única para crear o editar una nota.
 ///
-/// Semana 8 (Tema 1, F):
 /// - Si `widget.note == null`, crea un registro nuevo; si no, actualiza el existente.
 /// - `_isSaving` desactiva el botón durante el `await` para evitar duplicados por doble toque.
 /// - Comprueba el booleano devuelto por `update(...)` (filas afectadas == 1).
 /// - Verifica `mounted` antes de usar `context` después de cada operación asíncrona.
 class NoteEditorScreen extends StatefulWidget {
-  const NoteEditorScreen({
-    super.key,
-    required this.repository,
-    this.note,
-  });
+  const NoteEditorScreen({super.key, required this.repository, this.note});
 
   final NotesRepository repository;
   final Note? note;
@@ -79,9 +74,8 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
       if (mounted) Navigator.of(context).pop(true);
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(strings.failedToSave(error))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(strings.failedToSave(error))));
       }
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -167,9 +161,8 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                   Expanded(
                     child: Text(
                       strings.editSyncNotice,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   ),
                 ],

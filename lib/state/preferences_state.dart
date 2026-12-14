@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Estado reactivo global del tema e idioma (heredado de Semanas 6 y 7).
+/// Estado reactivo global del tema e idioma
 ///
-/// Semana 8 (Tema 2, A y B.6):
 /// El `ValueNotifier` sigue siendo quien redibuja `MaterialApp` cuando el usuario
 /// cambia el tema o el idioma, pero vive solo en memoria RAM.
 /// `AppPreferences` (`SharedPreferencesWithCache`) es su memoria persistente:

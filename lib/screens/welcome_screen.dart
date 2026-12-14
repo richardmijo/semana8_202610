@@ -8,7 +8,6 @@ import 'notes_screen.dart';
 
 /// Pantalla de bienvenida que solo aparece la primera vez que se abre la app.
 ///
-/// Semana 8 (Tema 2, B.7):
 /// Persiste la bandera booleana `onboarding_seen` y navega con `pushReplacement`
 /// para que el botón "Atrás" no vuelva a esta pantalla.
 class WelcomeScreen extends StatefulWidget {
@@ -59,17 +58,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Spacer(),
-              Icon(
-                Icons.storage_rounded,
-                size: 72,
-                color: colorScheme.primary,
-              ),
+              Icon(Icons.storage_rounded, size: 72, color: colorScheme.primary),
               const SizedBox(height: 20),
               Text(
                 strings.welcomeTitle,
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(context).textTheme.headlineMedium
+                    ?.copyWith(fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),

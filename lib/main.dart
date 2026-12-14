@@ -9,7 +9,6 @@ import 'state/preferences_state.dart';
 
 /// Punto de entrada de la aplicación (Semana 8: SQLite + SharedPreferences).
 ///
-/// Tres puntos clave de este `main()` (Tema 2, B.6):
 /// 1. `WidgetsFlutterBinding.ensureInitialized()` es obligatorio antes de usar
 ///    plugins nativos (`shared_preferences`, `sqflite`) previo a `runApp()`.
 /// 2. Cargamos `preferences` ANTES de `runApp()` para que el primer cuadro ya

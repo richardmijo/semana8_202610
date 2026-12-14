@@ -9,7 +9,6 @@ import '../state/preferences_state.dart';
 
 /// Pantalla de configuración, utilidades de laboratorio y cierre de sesión seguro.
 ///
-/// Semana 8 (Tema 2 y Tema 3):
 /// - Modifica `themePreference` y `localePreference` directamente (sin FutureBuilder,
 ///   porque `SharedPreferencesWithCache` ya cargó los valores en `main()`).
 /// - Respeta las preferencias del sistema por defecto (`ThemeMode.system` / `null`).
@@ -83,8 +82,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       Note(
         title: "Reunión con D'Angelo",
-        content:
-            'Caso de prueba real para demostrar por qué whereArgs es obligatorio.',
+        content: 'Caso de prueba real para demostrar por qué whereArgs es obligatorio.',
         createdAt: now,
         neighborhoodId: 5, // Zamora Huayco
       ),
@@ -94,31 +92,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _dataChanged = true;
     if (!mounted) return;
     final strings = AppStrings.of(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(strings.sampleNotesLoaded)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(strings.sampleNotesLoaded)));
   }
 
   Future<void> _resetWelcome() async {
     await widget.preferences.resetOnboarding();
     if (!mounted) return;
     final strings = AppStrings.of(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(strings.welcomeResetMessage)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(strings.welcomeResetMessage)));
   }
 
   Future<void> _simulateSignIn() async {
     // Solo el token se almacena cifrado. Nunca se guarda la contraseña ni se
-    // imprime el token en consola (OWASP MASVS-STORAGE, Tema 3 B.5).
+    // imprime el token en consola
     final demoToken = 'demo_jwt_${DateTime.now().millisecondsSinceEpoch}';
     await widget.sessionManager.saveToken(demoToken);
     if (!mounted) return;
     _refreshSessionStatus();
     final strings = AppStrings.of(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(strings.signedInMessage)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(strings.signedInMessage)));
   }
 
   Future<void> _confirmSignOut() async {
@@ -149,9 +144,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _dataChanged = true;
     if (!mounted) return;
     _refreshSessionStatus();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(strings.signedOutMessage)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(strings.signedOutMessage)));
   }
 
   @override
@@ -237,8 +231,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       selected: {selectedCode},
                       onSelectionChanged: (selection) {
                         final chosen = selection.first;
-                        localePreference.value =
-                            chosen == 'system' ? null : Locale(chosen);
+                        localePreference.value = chosen == 'system'
+                            ? null
+                            : Locale(chosen);
                       },
                     ),
                   ],
@@ -342,9 +337,9 @@ class _SectionHeading extends StatelessWidget {
     return Text(
       text,
       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.primary,
-          ),
+        fontWeight: FontWeight.bold,
+        color: Theme.of(context).colorScheme.primary,
+      ),
     );
   }
 }

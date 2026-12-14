@@ -30,7 +30,6 @@ class _NativeSecureStore implements SecureKeyValueStore {
 
 /// Gestión segura del token de sesión y cierre de sesión limpio.
 ///
-/// Semana 8 (Tema 3, B.4, B.5 y B.6 - LOPDP y OWASP MASVS-STORAGE):
 /// - Los secretos (como el token de sesión) van en almacenamiento cifrado
 ///   (Keychain en iOS/macOS, cifrado con claves protegidas en Android), NUNCA
 ///   en `SharedPreferences` ni en SQLite sin cifrar.
@@ -40,7 +39,7 @@ class _NativeSecureStore implements SecureKeyValueStore {
 /// - Nunca imprimir el token en consola (`print` / `debugPrint`).
 class SessionManager {
   SessionManager({SecureKeyValueStore? secureStore})
-      : _secureStore = secureStore ?? const _NativeSecureStore();
+    : _secureStore = secureStore ?? const _NativeSecureStore();
 
   final SecureKeyValueStore _secureStore;
 
@@ -60,7 +59,6 @@ class SessionManager {
     return token != null && token.isNotEmpty;
   }
 
-  /// Cierre de sesión real (principio de supresión - LOPDP, Tema 3 B.6).
   ///
   /// Un cierre de sesión que solo navega a otra pantalla deja el token y los
   /// datos del usuario anterior en el teléfono. Aquí borramos:

@@ -1,6 +1,5 @@
 /// Constantes del esquema SQLite para la tabla de notas.
 ///
-/// Semana 8 (Tema 1, B.3 y Sección 6.3):
 /// - Un nombre de columna, un solo lugar: evita errores silenciosos al repetir
 ///   textos en CREATE TABLE, toMap, fromMap, query y orderBy.
 /// - Convención: tablas en plural y minúsculas; columnas en snake_case;
@@ -41,7 +40,6 @@ class Note {
   final DateTime createdAt;
   final DateTime? updatedAt;
 
-  /// Bandera para estrategias "sin conexión primero" (Tema 3, B.8):
   /// `false` indica que falta enviarla al servidor.
   final bool isSynced;
 
@@ -56,31 +54,31 @@ class Note {
   /// 3. `bool` se guarda como `1` (`true`) o `0` (`false`).
   /// 4. Cuando `id == null`, se omite la clave para que SQLite genere el id.
   Map<String, Object?> toMap() => {
-        if (id != null) NotesTable.colId: id,
-        NotesTable.colTitle: title,
-        NotesTable.colContent: content,
-        NotesTable.colCreatedAt: createdAt.millisecondsSinceEpoch,
-        NotesTable.colUpdatedAt: updatedAt?.millisecondsSinceEpoch,
-        NotesTable.colIsSynced: isSynced ? 1 : 0,
-        NotesTable.colNeighborhoodId: neighborhoodId,
-      };
+    if (id != null) NotesTable.colId: id,
+    NotesTable.colTitle: title,
+    NotesTable.colContent: content,
+    NotesTable.colCreatedAt: createdAt.millisecondsSinceEpoch,
+    NotesTable.colUpdatedAt: updatedAt?.millisecondsSinceEpoch,
+    NotesTable.colIsSynced: isSynced ? 1 : 0,
+    NotesTable.colNeighborhoodId: neighborhoodId,
+  };
 
   /// Reconstruye una [Note] desde una fila devuelta por `db.query(...)`.
   factory Note.fromMap(Map<String, Object?> map) => Note(
-        id: map[NotesTable.colId] as int?,
-        title: map[NotesTable.colTitle] as String,
-        content: (map[NotesTable.colContent] as String?) ?? '',
-        createdAt: DateTime.fromMillisecondsSinceEpoch(
-          map[NotesTable.colCreatedAt] as int,
-        ),
-        updatedAt: map[NotesTable.colUpdatedAt] == null
-            ? null
-            : DateTime.fromMillisecondsSinceEpoch(
-                map[NotesTable.colUpdatedAt] as int,
-              ),
-        isSynced: (map[NotesTable.colIsSynced] as int) == 1,
-        neighborhoodId: map[NotesTable.colNeighborhoodId] as int?,
-      );
+    id: map[NotesTable.colId] as int?,
+    title: map[NotesTable.colTitle] as String,
+    content: (map[NotesTable.colContent] as String?) ?? '',
+    createdAt: DateTime.fromMillisecondsSinceEpoch(
+      map[NotesTable.colCreatedAt] as int,
+    ),
+    updatedAt: map[NotesTable.colUpdatedAt] == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(
+            map[NotesTable.colUpdatedAt] as int,
+          ),
+    isSynced: (map[NotesTable.colIsSynced] as int) == 1,
+    neighborhoodId: map[NotesTable.colNeighborhoodId] as int?,
+  );
 
   /// Devuelve una copia modificada preservando la inmutabilidad del modelo.
   ///
@@ -128,12 +126,12 @@ class Note {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        title,
-        content,
-        createdAt,
-        updatedAt,
-        isSynced,
-        neighborhoodId,
-      );
+    id,
+    title,
+    content,
+    createdAt,
+    updatedAt,
+    isSynced,
+    neighborhoodId,
+  );
 }

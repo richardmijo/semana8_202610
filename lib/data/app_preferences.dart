@@ -14,7 +14,6 @@ abstract interface class KeyValueStore {
 
 /// Adaptador real respaldado por [SharedPreferencesWithCache].
 ///
-/// Semana 8 (Tema 2, B.1 y B.4):
 /// Usamos `SharedPreferencesWithCache` (API recomendada en `shared_preferences`
 /// 2.5+) en lugar de la API clásica `SharedPreferences.getInstance()` que quedará
 /// obsoleta:
@@ -44,14 +43,12 @@ class _CachedPreferencesStore implements KeyValueStore {
 
 /// Servicio y repositorio tipado para las preferencias de la aplicación.
 ///
-/// Cuatro decisiones clave (Tema 2, B.5):
 /// 1. Claves como constantes privadas (evita inconsistencias silenciosas).
 /// 2. Conversión de tipos centralizada (el resto de la app usa `ThemeMode`,
 ///    `Locale?` y `NoteSortOrder`, nunca `String` crudos).
 /// 3. Lectura tolerante a valores viejos o inesperados (`asNameMap()[...] ?? default`).
 /// 4. "Idioma del teléfono" se representa eliminando la clave (`remove` → `null`).
 ///
-/// Reglas de seguridad (Tema 2, B.8 y B.9):
 /// - NUNCA guardar contraseñas, tokens ni roles/permisos aquí (archivo sin cifrar).
 /// - NUNCA guardar colecciones crecientes (como notas) serializadas en JSON aquí.
 class AppPreferences {
@@ -68,7 +65,6 @@ class AppPreferences {
   static const String _kLocale = 'locale';
   static const String _kOnboardingSeen = 'onboarding_seen';
 
-  // --- Claves de usuario (se borran al cerrar sesión, Tema 2 B.13) ---
   static const String _kNoteSortOrder = 'note_sort_order';
 
   /// Inventario cerrado de claves permitidas en caché (`allowList`).
@@ -88,8 +84,6 @@ class AppPreferences {
     );
     return AppPreferences._(_CachedPreferencesStore(prefs));
   }
-
-  // --- Tema (Semana 6 + Semana 8) ---
 
   ThemeMode get themeMode {
     final stored = _store.getString(_kThemeMode);
@@ -111,16 +105,12 @@ class AppPreferences {
       ? _store.remove(_kLocale)
       : _store.setString(_kLocale, locale.languageCode);
 
-  // --- Bienvenida (preferencia booleana, Tema 2 B.7) ---
-
   bool get onboardingSeen => _store.getBool(_kOnboardingSeen) ?? false;
 
   Future<void> markOnboardingSeen() => _store.setBool(_kOnboardingSeen, true);
 
   /// Permite reiniciar el flujo de bienvenida desde Ajustes para pruebas en clase.
   Future<void> resetOnboarding() => _store.remove(_kOnboardingSeen);
-
-  // --- Orden de la lista de notas (reto de la GPE, Tema 2 F) ---
 
   NoteSortOrder get noteSortOrder {
     final stored = _store.getString(_kNoteSortOrder);
@@ -129,8 +119,6 @@ class AppPreferences {
 
   Future<void> saveNoteSortOrder(NoteSortOrder order) =>
       _store.setString(_kNoteSortOrder, order.name);
-
-  // --- Limpieza al cerrar sesión (Tema 2 B.13 y Tema 3 B.6) ---
 
   /// Elimina solo las preferencias propias del usuario actual.
   /// Mantiene tema, idioma y bienvenida porque pertenecen al dispositivo.

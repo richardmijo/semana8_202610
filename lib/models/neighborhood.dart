@@ -1,6 +1,5 @@
 /// Catálogo estático de barrios de Loja.
 ///
-/// Semana 8 (Tema 3, B.1):
 /// Un catálogo pequeño de solo lectura no necesita una tabla en SQLite ni claves
 /// en SharedPreferences: vive como constante en memoria (o en un asset JSON).
 /// En la tabla `notes` solo almacenamos `neighborhood_id` (`int?`), columna

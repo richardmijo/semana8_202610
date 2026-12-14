@@ -3,18 +3,9 @@ import 'package:sqflite/sqflite.dart';
 
 import '../models/note.dart';
 
-/// Encargada única de abrir, versionar, migrar y eliminar la base SQLite local.
-///
-/// Semana 8 (Tema 1, B.1, B.9, B.13 y Tema 3, F):
-/// Tres decisiones de diseño que conviene explicar en clase:
-/// 1. Instancia única (`LocalDatabase.instance`): evita abrir varias conexiones
-///    simultáneas al mismo archivo y previene bloqueos.
-/// 2. Se guarda el `Future<Database>` (`_opening`), NO el `Database` ya abierto:
-///    si dos pantallas piden la base a la vez, ambas esperan la misma apertura.
-/// 3. `onConfigure` activa `PRAGMA foreign_keys = ON` en cada conexión.
 class LocalDatabase {
   LocalDatabase._([this._customPath, int? version])
-      : _version = version ?? currentVersion;
+    : _version = version ?? currentVersion;
 
   /// Instancia compartida por toda la aplicación.
   static final LocalDatabase instance = LocalDatabase._();
@@ -34,7 +25,7 @@ class LocalDatabase {
   /// - v1: tabla `notes` inicial (id, title, content, created_at, updated_at, is_synced).
   /// - v2: agrega columna `neighborhood_id` e índice `idx_notes_created_at`.
   ///
-  /// Reglas de oro de migración:
+  /// Reglas de migración:
   /// - Cada cambio de esquema sube `currentVersion` en 1.
   /// - Nunca se edita una migración que ya llegó a otros teléfonos.
   /// - En `onUpgrade` se usan bloques `if` independientes (nunca `else if`).
@@ -122,10 +113,7 @@ class LocalDatabase {
   }
 
   /// Borra por completo el archivo de base de datos local (p. ej. al cerrar sesión).
-  ///
-  /// Semana 8 (Tema 1, B.13 y Tema 3, B.6):
   /// Siempre usar `deleteDatabase(path)` y NUNCA `File(path).delete()`, ya que
-  /// SQLite mantiene archivos auxiliares (`-journal` / `-wal`) junto al principal.
   Future<void> deleteAll() async {
     final dbPath = await _resolvePath();
     await close();

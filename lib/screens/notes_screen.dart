@@ -26,8 +26,7 @@ class _NotesSnapshot {
 }
 
 /// Pantalla principal de notas locales.
-///
-/// Semana 8 (Tema 1, B.10 y B.11):
+
 /// - NO importa `sqflite`, `shared_preferences` ni `flutter_secure_storage`.
 /// - El `Future` de carga vive en el estado y se renueva en `_reload()`,
 ///   NUNCA dentro de `build()`.
@@ -113,10 +112,8 @@ class _NotesScreenState extends State<NotesScreen> {
   Future<void> _openEditor([Note? note]) async {
     final saved = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) => NoteEditorScreen(
-          note: note,
-          repository: widget.repository,
-        ),
+        builder: (_) =>
+            NoteEditorScreen(note: note, repository: widget.repository),
       ),
     );
     if (saved == true && mounted) {
@@ -326,10 +323,7 @@ class _NotesScreenState extends State<NotesScreen> {
 }
 
 class _SyncBanner extends StatelessWidget {
-  const _SyncBanner({
-    required this.pendingCount,
-    required this.onMarkSynced,
-  });
+  const _SyncBanner({required this.pendingCount, required this.onMarkSynced});
 
   final int pendingCount;
   final VoidCallback onMarkSynced;
@@ -364,10 +358,10 @@ class _SyncBanner extends StatelessWidget {
                   ? strings.pendingNotesCount(pendingCount)
                   : strings.allNotesSynced,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: hasPending
-                        ? colorScheme.onSecondaryContainer
-                        : colorScheme.onSurfaceVariant,
-                  ),
+                color: hasPending
+                    ? colorScheme.onSecondaryContainer
+                    : colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           if (hasPending)
@@ -412,9 +406,8 @@ class _EmptyNotesView extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 strings.emptyNotesSubtitle,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -488,9 +481,8 @@ class _NoteListItem extends StatelessWidget {
               children: [
                 Text(
                   _formatDate(note.lastActivityAt),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
                 ),
                 if (neighborhoodName != null)
                   Container(
@@ -504,9 +496,8 @@ class _NoteListItem extends StatelessWidget {
                     ),
                     child: Text(
                       neighborhoodName,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: colorScheme.onPrimaryContainer,
-                          ),
+                      style: Theme.of(context).textTheme.labelSmall
+                          ?.copyWith(color: colorScheme.onPrimaryContainer),
                     ),
                   ),
               ],
