@@ -30,7 +30,15 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   material_ui: ^1.1.0
+
+  # Persistencia local (Semana 8)
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  shared_preferences: ^2.5.5
+  flutter_secure_storage: ^10.3.4
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -39,6 +47,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  sqflite_common_ffi: ^2.4.0+2
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -49,6 +58,16 @@ dev_dependencies:
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
+
+# Usa el SQLite nativo de macOS en pruebas locales (`sqflite_common_ffi`)
+# para evitar descargas en tiempo de compilación; en otras plataformas usa
+# el binario por defecto del paquete.
+hooks:
+  user_defines:
+    sqlite3:
+      source:
+        macos: system
+        default: sqlite3
 
 # The following section is specific to Flutter packages.
 flutter:

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Reglas de respaldo para Android anterior a 12 (API < 31).
+  Mantiene la misma política que `backup_rules.xml`: excluir la base local
+  y el almacenamiento seguro del respaldo automático en la nube.
+-->
+<full-backup-content>
+    <exclude domain="database" path="reporta_loja.db" />
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+</full-backup-content>

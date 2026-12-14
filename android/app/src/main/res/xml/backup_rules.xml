@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Reglas de respaldo para Android 12+ (API 31 o superior).
+  Semana 8 (Tema 3, B.3 y B.4 - Auto Backup y LOPDP):
+  - Excluye la base SQLite local (`reporta_loja.db`) del respaldo en la nube
+    para evitar que datos de campo se suban automáticamente a Google Drive.
+  - Excluye las preferencias internas de `flutter_secure_storage` para evitar
+    errores de descifrado (`Failed to unwrap key`) al restaurar en otro equipo.
+  - Las preferencias de apariencia del dispositivo (tema e idioma) se conservan.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="reporta_loja.db" />
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+    </device-transfer>
+</data-extraction-rules>
